@@ -86,6 +86,7 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 .compare .ref{margin-top:auto}
 .compare + .mastery{font-size:14px;border-top:1px solid var(--border);padding-top:9px}
 @media(max-width:680px){.compare{grid-template-columns:1fr;gap:14px}}
+#formatField[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -93,7 +94,7 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 <section class="panel" id="setup">
   <div class="small" style="font-weight:bold;letter-spacing:1.4px;margin-bottom:8px">IPAP BASE ADAPTIVE PROGRAM &nbsp; / &nbsp; BIOCHEMISTRY</div>
   <h1>Biochemistry Block 3</h1>
-  <p class="notice" id="answerKeyRevision"><strong>423 lecture questions</strong> across 11 sections. Select <strong>Block 3 Review</strong> separately for 219 review questions.</p>
+  <p class="notice" id="answerKeyRevision"><strong>423 lecture questions</strong> across 11 sections. Select <strong>Instructor Review</strong> separately for 219 review questions.</p>
 
   <div class="notice small">
     <strong>Adaptive mastery:</strong> a missed question enters the Incorrect Bank. You can manually remove it at any time, or let it stay there until you answer it correctly
@@ -111,10 +112,13 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 
   <div class="grid" style="margin-top:16px">
     <label>Section
-      <select id="day"><option value="All">All Sections</option><option value="Pyrimidine Pathways">Pyrimidine Pathways (26)</option><option value="One Carbon Metabolism">One Carbon Metabolism (37)</option><option value="Purine Pathways">Purine Pathways (28)</option><option value="Catecholamine Synthesis">Catecholamine Synthesis (26)</option><option value="Cholesterol Synthesis and Bile Salts">Cholesterol Synthesis and Bile Salts (31)</option><option value="Heme Pathways">Heme Pathways (34)</option><option value="Clotting Cascade">Clotting Cascade (33)</option><option value="Steroidogenesis">Steroidogenesis (32)</option><option value="Arterial Blood Gases">Arterial Blood Gases (40)</option><option value="Toxicology and Toxicological Emergencies">Toxicology and Toxicological Emergencies (70)</option><option value="Biological Warfare Agents">Biological Warfare Agents (66)</option><option value="Block 3 Review">Block 3 Review (219)</option></select>
+      <select id="day"><option value="All">All Sections</option><option value="Pyrimidine Pathways">Pyrimidine Pathways (26)</option><option value="One Carbon Metabolism">One Carbon Metabolism (37)</option><option value="Purine Pathways">Purine Pathways (28)</option><option value="Catecholamine Synthesis">Catecholamine Synthesis (26)</option><option value="Cholesterol Synthesis and Bile Salts">Cholesterol Synthesis and Bile Salts (31)</option><option value="Heme Pathways">Heme Pathways (34)</option><option value="Clotting Cascade">Clotting Cascade (33)</option><option value="Steroidogenesis">Steroidogenesis (32)</option><option value="Arterial Blood Gases">Arterial Blood Gases (40)</option><option value="Toxicology and Toxicological Emergencies">Toxicology and Toxicological Emergencies (70)</option><option value="Biological Warfare Agents">Biological Warfare Agents (66)</option><option value="Block 3 Review">Instructor Review (219)</option></select>
     </label>
     <label>Question type
       <select id="order"><option value="Mixed">All question orders</option><option value="First">First order only</option><option value="Second">Second order only</option></select>
+    </label>
+    <label id="formatField" hidden>Question focus
+      <select id="format"><option value="Both">Both</option><option value="Written">Written</option><option value="CoverAndReveal">Picture</option></select>
     </label>
     <label>Quiz size
       <select id="size">
@@ -172,7 +176,7 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
   <details id="wholeBank">
     <summary>View whole question bank</summary>
     <label>Search questions and answers<input id="bankSearch" type="search" placeholder="Search questions and answers"></label>
-    <label>Bank section<select id="bankDay"><option value="BankAll" selected>Entire bank</option><option value="All">All Sections</option><option value="Pyrimidine Pathways">Pyrimidine Pathways (26)</option><option value="One Carbon Metabolism">One Carbon Metabolism (37)</option><option value="Purine Pathways">Purine Pathways (28)</option><option value="Catecholamine Synthesis">Catecholamine Synthesis (26)</option><option value="Cholesterol Synthesis and Bile Salts">Cholesterol Synthesis and Bile Salts (31)</option><option value="Heme Pathways">Heme Pathways (34)</option><option value="Clotting Cascade">Clotting Cascade (33)</option><option value="Steroidogenesis">Steroidogenesis (32)</option><option value="Arterial Blood Gases">Arterial Blood Gases (40)</option><option value="Toxicology and Toxicological Emergencies">Toxicology and Toxicological Emergencies (70)</option><option value="Biological Warfare Agents">Biological Warfare Agents (66)</option><option value="Block 3 Review">Block 3 Review (219)</option></select></label>
+    <label>Bank section<select id="bankDay"><option value="BankAll" selected>Entire bank</option><option value="All">All Sections</option><option value="Pyrimidine Pathways">Pyrimidine Pathways (26)</option><option value="One Carbon Metabolism">One Carbon Metabolism (37)</option><option value="Purine Pathways">Purine Pathways (28)</option><option value="Catecholamine Synthesis">Catecholamine Synthesis (26)</option><option value="Cholesterol Synthesis and Bile Salts">Cholesterol Synthesis and Bile Salts (31)</option><option value="Heme Pathways">Heme Pathways (34)</option><option value="Clotting Cascade">Clotting Cascade (33)</option><option value="Steroidogenesis">Steroidogenesis (32)</option><option value="Arterial Blood Gases">Arterial Blood Gases (40)</option><option value="Toxicology and Toxicological Emergencies">Toxicology and Toxicological Emergencies (70)</option><option value="Biological Warfare Agents">Biological Warfare Agents (66)</option><option value="Block 3 Review">Instructor Review (219)</option></select></label>
     <p id="wholeBankCount" class="small"></p><div id="wholeBankList"></div>
   </details>
   <button id="resetProgress" type="button" class="danger" style="margin-top:16px">Reset all progress</button>
@@ -316,7 +320,7 @@ function makeProgressPayload(includeExportTime=false){
     slideReferenceRevision:1,
     customQuestions,
     questionEdits,
-    settings:Object.fromEntries(["day","order","source","mode","size"].map(id=>[id,$(id).value])),
+    settings:Object.fromEntries(["day","order","source","format","mode","size"].map(id=>[id,$(id).value])),
     program:PROGRAM_NAME,
     bankId:BANK_ID,
     questionCount:ALL ? ALL.length : null,
@@ -461,27 +465,27 @@ const ALL = allQuestionObjects();
 // Review is independently selectable and deliberately excluded from the All sections pool.
 const isInSection = (q,day) => day === "All" ? q.day !== "Block 3 Review" : q.day === day;
 
-function bankQuestions(filterDay="All",filterOrder="Mixed",filterSource="Random"){
-  return ALL.filter(q=>{
-    const s=statFor(q.id);
-    return !s.excluded && s.inBank &&
-      isInSection(q,filterDay) &&
-      (filterOrder==="Mixed" || q.order===filterOrder) &&
-      (filterSource==="Random" || q.quiz===filterSource);
-  });
+function bankQuestions(day,order,source,format){
+  return flattenPool(day,order,source,format).filter(q=>statFor(q.id).inBank);
 }
-function flattenPool(day,order,source){
-  return ALL.filter(q=>{
-    const s=statFor(q.id);
-    return !s.excluded &&
-      isInSection(q,day) &&
-      (order==="Mixed" || q.order===order) &&
-      (source==="Random" || q.quiz===source);
-  });
+
+function hasStudyPicture(q){
+  return Boolean(PICTURE_QUESTIONS[q.imageKey]);
+}
+
+function flattenPool(day,order,source,format="Both"){
+  return ALL.filter(q=>
+    !statFor(q.id).excluded &&
+    isInSection(q,day) &&
+    (order==="Mixed" || q.order===order) &&
+    (source==="Random" || q.quiz===source) &&
+    (format==="Both" || hasStudyPicture(q)===(format==="CoverAndReveal"))
+  );
 }
 
 function coverageKey(settings){
-  return `${settings.day}|${settings.order}|${settings.source}`;
+  const key=`${settings.day}|${settings.order}|${settings.source}`;
+  return settings.format && settings.format!=="Both" ? `${key}|${settings.format}` : key;
 }
 function coverageState(settings){
   const key=coverageKey(settings);
@@ -505,7 +509,7 @@ function normalizeCoverage(settings,base,allowReset=true){
 }
 function markCoverageSeen(item){
   if(!lastSettings) return;
-  const base=flattenPool(lastSettings.day,lastSettings.order,lastSettings.source);
+  const base=flattenPool(lastSettings.day,lastSettings.order,lastSettings.source,lastSettings.format);
   if(!base.some(q=>q.id===item.id)) return;
   const c=normalizeCoverage(lastSettings,base,false);
   c.seen[item.id]=true;
@@ -517,9 +521,9 @@ function updateCoverageStatus(){
   const settings={
     day:$("day").value,
     order:$("order").value,
-    source:$("source").value
+    source:$("source").value, format:$("format").value
   };
-  const base=flattenPool(settings.day,settings.order,settings.source);
+  const base=flattenPool(settings.day,settings.order,settings.source,settings.format);
   const c=normalizeCoverage(settings,base,false);
   const seen=base.filter(q=>c.seen[q.id]).length;
   $("coverageStatus").textContent =
@@ -553,12 +557,12 @@ function adaptiveWeight(q){
 }
 
 function buildQuiz(settings){
-  const base=flattenPool(settings.day,settings.order,settings.source);
+  const base=flattenPool(settings.day,settings.order,settings.source,settings.format);
   const c=normalizeCoverage(settings,base,true);
   const unseen=base.filter(q=>!c.seen[q.id]);
 
   if(settings.mode==="Incorrect"){
-    const b=bankQuestions(settings.day,settings.order,settings.source);
+    const b=bankQuestions(settings.day,settings.order,settings.source,settings.format);
     return shuffle(b).slice(0,Math.min(settings.size,b.length));
   }
 
@@ -582,7 +586,7 @@ function buildQuiz(settings){
   // Adaptive:
   // Active Incorrect Bank questions are the deliberate exception to the no-recycle rule.
   // They can repeat before full coverage so the learner can build a 3-correct streak.
-  const b=bankQuestions(settings.day,settings.order,settings.source);
+  const b=bankQuestions(settings.day,settings.order,settings.source,settings.format);
   const desiredBank=Math.min(b.length,Math.ceil(settings.size*0.55));
   const bankPick=weightedSampleWithoutReplacement(b,desiredBank,q=>{
     const s=statFor(q.id);
@@ -762,7 +766,7 @@ function startQuiz(custom=null, forcedMode=null){
     settings={
       day:$("day").value,
       order:$("order").value,
-      source:$("source").value,
+      source:$("source").value, format:$("format").value,
       size:Number($("size").value),
       mode:forcedMode || $("mode").value
     };
@@ -802,7 +806,7 @@ function render(){
 
   const s=statFor(item.id);
   const bankText=s.inBank ? ` • Incorrect Bank streak ${s.streak}/${MASTER_STREAK}` : "";
-  const baseForCoverage=lastSettings ? flattenPool(lastSettings.day,lastSettings.order,lastSettings.source) : [];
+  const baseForCoverage=lastSettings ? flattenPool(lastSettings.day,lastSettings.order,lastSettings.source,lastSettings.format) : [];
   const cForCoverage=lastSettings ? normalizeCoverage(lastSettings,baseForCoverage,false) : {cycle:1,seen:{}};
   const seenForCoverage=baseForCoverage.filter(q=>cForCoverage.seen[q.id]).length;
   const coverageText=baseForCoverage.length ? ` • Coverage ${seenForCoverage}/${baseForCoverage.length}` : "";
@@ -853,7 +857,7 @@ $("qtext").textContent=item.q;
     }
 
     $("feedback").className=`feedback ${item.wasCorrect ? "good" : "bad"}`;
-    $("feedback").innerHTML=answerReview(item)+masteryMsg + instructorNote(item) + guessControl(item);
+    $("feedback").innerHTML=feedbackPanel(item)+masteryMsg + instructorNote(item) + guessControl(item);
   }else{
     $("feedback").className="feedback hide";
     $("feedback").textContent="";
@@ -867,7 +871,12 @@ function answerIcon(correct){
   return `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg>`;
 }
 
-function answerReview(item){
+// Optional slide-verified feedback keyed by the same IDs as BANK.
+const feedbackMap = {};
+const conceptNotes = {};
+const contrastNotes = {};
+
+function feedbackPanel(item){
   const holder=$("answers");
   const buttons=holder.querySelectorAll(".answer");
   const correctChoice=item.choices[item.answer]?.txt;
@@ -903,14 +912,19 @@ function answerReview(item){
     const topic=relatedDeck && slide
       ? Object.entries(SECTION_REFERENCE_DECKS).find(([section,name])=>name===relatedDeck && SOURCE_SLIDE_TITLES[section]?.[slide])?.[0]
       : null;
-    const detail=topic?`Related slide topic: ${SOURCE_SLIDE_TITLES[topic][slide]}`:"";
-    cards.push(card(false,chosen,detail,reference));
+    const note=originalContent
+      ? contrastNotes[item.id]?.[chosen] ?? (Object.hasOwn(conceptNotes,chosen)?conceptNotes[chosen]:null)
+      : null;
+    const detail=note?.[0] ?? (topic?`Related slide topic: ${SOURCE_SLIDE_TITLES[topic][slide]}`:"");
+    cards.push(card(false,chosen,detail,note?.[1]??reference));
   }
   const sourceTopics=originalContent
     ? [...new Set(sourceSlidesFor(item).map(({number})=>SOURCE_SLIDE_TITLES[item.day]?.[number]).filter(Boolean))]
     : [];
-  const detail=sourceTopics.length?`Source slide topic${sourceTopics.length===1?"":"s"}: ${sourceTopics.join(" · ")}`:"";
-  cards.push(card(true,correctChoice,detail,questionReference));
+  const note=originalContent?feedbackMap[item.id]:null;
+  const detail=note?.[0] ?? (sourceTopics.length
+    ? `Source slide topic${sourceTopics.length===1?"":"s"}: ${sourceTopics.join(" · ")}` : "");
+  cards.push(card(true,correctChoice,detail,note?.[1]??questionReference));
   const status=item.guessed?'<p class="small">Guessed. Counted as missed.</p>':"";
   return status+'<div class="compare">'+cards.join("")+'</div>';
 }
@@ -1005,7 +1019,7 @@ function answer(choiceIndex,button){
     masteryMsg=`<div class="mastery need">Incorrect Bank: correct streak ${s.streak}/${MASTER_STREAK}. This question will be prioritized in future adaptive quizzes.</div>`;
   }
 
-  $("feedback").innerHTML=answerReview(item)+masteryMsg + instructorNote(item) + guessControl(item);
+  $("feedback").innerHTML=feedbackPanel(item)+masteryMsg + instructorNote(item) + guessControl(item);
 
   $("scoreline").textContent=`Score: ${correct} / ${answered}`;
   $("next").disabled=false;
@@ -1096,7 +1110,7 @@ function finish(){
 
 function startBank(){
   const settings={
-    day:$("day").value, order:$("order").value, source:$("source").value,
+    day:$("day").value, order:$("order").value, source:$("source").value, format:$("format").value,
     size:Number($("size").value), mode:"Incorrect"
   };
   lastSettings=settings;
@@ -1221,7 +1235,7 @@ $("resetProgress").addEventListener("click",async ()=>{
   saveProgress(); updateLifetimeUI(); updateCoverageStatus(); showResumeSessionPanel(); renderWholeBank();
   $("backupStatus").textContent="Progress reset for all sections. Question edits and custom questions retained.";
 });
-["day","order","source","mode","size"].forEach(id=>$(id).addEventListener("change",()=>{updateLifetimeUI();updateCoverageStatus();saveProgress();}));
+["day","order","source","format","mode","size"].forEach(id=>$(id).addEventListener("change",()=>{syncQuestionFormats();updateLifetimeUI();updateCoverageStatus();saveProgress();}));
 $("loadButton").onclick=()=>$("importProgress").click();
 $("wholeBank").addEventListener("toggle",()=>{if($("wholeBank").open)renderWholeBank();});
 $("bankSearch").oninput=renderWholeBank;
@@ -1245,8 +1259,10 @@ function applyEdits(){
   if($("wholeBank").open)renderWholeBank();
 }
 function applySettings(settings){
+  $("format").value="Both";
   if(!settings)return;
-  ["day","order","source","mode","size"].forEach(id=>{if([...$(id).options].some(o=>o.value===settings[id]))$(id).value=settings[id];});
+  ["day","order","source","format","mode","size"].forEach(id=>{if([...$(id).options].some(o=>o.value===settings[id]))$(id).value=settings[id];});
+  syncQuestionFormats();
 }
 function askConfirmation(message){
   return new Promise(resolve=>{
@@ -1334,12 +1350,53 @@ $('customQuestionForm').onsubmit=e=>{
 const MASTER_SLIDES = {};
 const MASTER_FIGURES = {};
 const EXAM_PICTURES = {};
+const PICTURE_LAYOUTS = {};
 const PICTURE_QUESTIONS = {};
 const INSTRUCTOR_SOURCE = {"biosyn-pyrimidine-pathways-011": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-pyrimidine-pathways-019": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-one-carbon-metabolism-004": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-one-carbon-metabolism-024": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-purine-pathways-016": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-catecholamine-synthesis-016": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-catecholamine-synthesis-021": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-cholesterol-synthesis-and-bile-salts-011": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-heme-pathways-011": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-clotting-cascade-028": "Adapted from the instructor’s clotting-treatment discussion prompt; supported by the heparin treatment slide.", "biosyn-steroidogenesis-006": "Instructor-provided question; answer checked against the instructor’s answer slide.", "biosyn-steroidogenesis-022": "Instructor-provided question; answer checked against the instructor’s answer slide.", "clinical-arterial-blood-gases-012": "Instructor-provided question. Answer checked against the instructor’s worked example or answer slide.", "clinical-arterial-blood-gases-029": "Instructor-provided question. Answer checked against the instructor’s worked example or answer slide.", "clinical-arterial-blood-gases-030": "Instructor-provided question. Answer checked against the instructor’s worked example or answer slide.", "clinical-arterial-blood-gases-031": "Instructor-provided case and answer key. Numerical values are retained as supplied; the answer follows the lecture’s simplified tic-tac-toe classification.", "clinical-arterial-blood-gases-032": "Instructor-provided case and answer key. Numerical values are retained as supplied; the answer follows the lecture’s simplified tic-tac-toe classification.", "clinical-arterial-blood-gases-033": "Instructor-provided case and answer key. Numerical values are retained as supplied; the answer follows the lecture’s simplified tic-tac-toe classification.", "clinical-arterial-blood-gases-034": "Instructor-provided case and answer key. Numerical values are retained as supplied; the answer follows the lecture’s simplified tic-tac-toe classification.", "clinical-arterial-blood-gases-035": "Instructor-provided case and answer key. Numerical values are retained as supplied; the answer follows the lecture’s simplified tic-tac-toe classification.", "clinical-toxicology-and-toxicological-emergencies-017": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-toxicology-and-toxicological-emergencies-038": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-toxicology-and-toxicological-emergencies-043": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-toxicology-and-toxicological-emergencies-048": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-toxicology-and-toxicological-emergencies-054": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-toxicology-and-toxicological-emergencies-060": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-013": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-020": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-028": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-034": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-052": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-056": "Instructor case adapted to multiple choice using the findings and teaching points in this deck.", "clinical-biological-warfare-agents-062": "Instructor case adapted to multiple choice using the findings and teaching points in this deck."};
-function questionMedia(q){return '';}
-function bankQuestionMedia(q){return '';}
+function coveredPictureSVG(q,revealed=false){
+  const spec=PICTURE_QUESTIONS[q.imageKey];if(!spec)return '';
+  const layout=PICTURE_LAYOUTS[spec.figure];
+  const rect=(b,attrs)=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" ${attrs}/>`;
+  const extras=(revealed?[]:layout.extras||[]).map(b=>rect(b,'fill="#e2e8f0" class="context-mask"')).join('');
+  const masks=layout.labels.map((label,i)=>{
+    const target=i===spec.label;
+    if(revealed)return target?label.boxes.map(b=>rect(b,'fill="none" stroke="#ea580c" stroke-width="3" vector-effect="non-scaling-stroke" class="answer-label-outline"')).join(''):'';
+    return label.boxes.map(b=>rect(b,`fill="${target?'#fb923c':'#e2e8f0'}" class="${target?'target-mask':'label-mask'}"`)+(target?`<text x="${b[0]+b[2]/2}" y="${b[1]+b[3]/2}" dominant-baseline="central" text-anchor="middle" font-family="Arial" font-size="${Math.min(b[3]*.7,32)}" font-weight="bold" fill="#111827">?</text>`:'')).join('');
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${layout.width} ${layout.height}" role="img" aria-label="${revealed?'All labels revealed; target marked with orange outline':'Study picture: identify the label covered by the yellow question mark'}" style="display:block;width:100%;max-height:700px;height:auto;background:white"><image href="${EXAM_PICTURES[spec.figure]}" width="${layout.width}" height="${layout.height}"/>${extras}${masks}</svg>`;
+}
+function questionMedia(q){
+  if(!PICTURE_QUESTIONS[q.imageKey])return '';
+  return `<div class="covered-picture" data-revealed="${!!(q.answered)}" style="margin:14px 0">${coveredPictureSVG(q,!!(q.answered))}<p class="small">${(q.answered)?'All labels are revealed. The orange outline marks the target label for this question.':'Identify the label hidden by the orange target box. Other labels and nearby answer clues are covered.'}</p><button type="button" class="secondary" data-enlarge-exam="${escapeHtml(q.id)}">Enlarge picture</button></div>`;
+}
+function bankQuestionMedia(q){
+  return hasStudyPicture(q)?`<button type="button" class="secondary" data-enlarge-exam="${escapeHtml(q.id)}">Show study picture</button>`:'';
+}
+function openExamImage(title,content){
+  $('examImageTitle').textContent=title;$('examImageContent').innerHTML=content;
+  const svg=$('examImageContent').querySelector('svg');if(svg){svg.style.maxHeight='none';svg.style.minWidth='900px';}
+  $('examImageContent').style.overflow='auto';
+  if(!$('examImageDialog').open)$('examImageDialog').showModal();
+  $('examImageDialog').scrollTop=0;
+}
+document.addEventListener('click',event=>{
+  const zoom=event.target.closest('[data-enlarge-exam]');if(!zoom)return;
+  const id=zoom.dataset.enlargeExam;
+  const current=quizInProgress&&active[index]?.id===id?active[index]:null;
+  const q=current||ALL.find(x=>x.id===id);if(!q)return;
+  openExamImage(sourceLabel(q),coveredPictureSVG(q,current?Boolean(q.answered):true));
+});
+$('examImageClose').onclick=()=>$('examImageDialog').close();
+
+function syncQuestionFormats(){
+  const show=ALL.some(q=>isInSection(q,$("day").value)&&hasStudyPicture(q));
+  $("formatField").hidden=!show;
+  if(!show) $("format").value="Both";
+}
+
 function instructorNote(q){return INSTRUCTOR_SOURCE[q.id]?'<p class="small">'+escapeHtml(INSTRUCTOR_SOURCE[q.id])+'</p>':'';}
 loadProgress();
+syncQuestionFormats();
 if($('day').value!=='All' && !Object.prototype.hasOwnProperty.call(BANK,$('day').value))$('day').value='All';
 updateStorageStatus();
 updateLifetimeUI();
